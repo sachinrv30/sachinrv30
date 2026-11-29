@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 76" width="1200" height="76" role="img" aria-labelledby="t d" font-family="'SF Pro Display','Inter','Segoe UI','Helvetica Neue',Arial,sans-serif">
+<title id="t">Scrolling engineering focus</title>
+<desc id="d">A dark cyan and violet animated ticker showing AI engineering, full-stack systems, machine learning, intelligent automation, and research.</desc>
+<style>
+.marquee{animation:marquee 34s linear infinite}
+.dot{animation:dotpulse 2.8s ease-in-out infinite}
+@keyframes marquee{to{transform:translateX(-1200px)}}
+@keyframes dotpulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
+
+<defs>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#080B12" stop-opacity="1"/><stop offset="0.16" stop-color="#0D1422" stop-opacity="1"/><stop offset="0.84" stop-color="#0D1422" stop-opacity="1"/><stop offset="1" stop-color="#080B12" stop-opacity="1"/>
+  </linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22D3EE" stop-opacity="0.08"/><stop offset="0.3" stop-color="#60A5FA" stop-opacity="0.45"/><stop offset="0.58" stop-color="#A78BFA" stop-opacity="0.55"/><stop offset="0.82" stop-color="#F472B6" stop-opacity="0.48"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0.08"/>
+  </linearGradient>
+  <clipPath id="ticker-clip"><rect width="1200" height="76" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#ticker-clip)">
+  <rect width="1200" height="76" rx="14" fill="#080B12"/>
+  <rect x="0" y="1" width="1200" height="74" rx="14" fill="url(#edge)" stroke="#1E293B"/>
+  <path d="M0 8H1200 M0 68H1200" stroke="url(#line)" stroke-width="1"/>
+  <g class="marquee a" aria-hidden="true"><circle class="dot a" cx="34" cy="38" r="3.5" fill="#22D3EE" style="animation-delay:0.00s"/><text x="52" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">AI ENGINEERING</text><circle class="dot a" cx="250" cy="38" r="3.5" fill="#A78BFA" style="animation-delay:-0.35s"/><text x="268" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">FULL-STACK</text><circle class="dot a" cx="430" cy="38" r="3.5" fill="#22D3EE" style="animation-delay:-0.70s"/><text x="448" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">MACHINE LEARNING</text><circle class="dot a" cx="675" cy="38" r="3.5" fill="#A78BFA" style="animation-delay:-1.05s"/><text x="693" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">INTELLIGENT AUTOMATION</text><circle class="dot a" cx="970" cy="38" r="3.5" fill="#22D3EE" style="animation-delay:-1.40s"/><text x="988" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">AI RESEARCH</text><g transform="translate(1200 0)"><circle class="dot a" cx="34" cy="38" r="3.5" fill="#22D3EE" style="animation-delay:0.00s"/><text x="52" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">AI ENGINEERING</text><circle class="dot a" cx="250" cy="38" r="3.5" fill="#A78BFA" style="animation-delay:-0.35s"/><text x="268" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">FULL-STACK</text><circle class="dot a" cx="430" cy="38" r="3.5" fill="#22D3EE" style="animation-delay:-0.70s"/><text x="448" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">MACHINE LEARNING</text><circle class="dot a" cx="675" cy="38" r="3.5" fill="#A78BFA" style="animation-delay:-1.05s"/><text x="693" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">INTELLIGENT AUTOMATION</text><circle class="dot a" cx="970" cy="38" r="3.5" fill="#22D3EE" style="animation-delay:-1.40s"/><text x="988" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="#F8FAFC">AI RESEARCH</text></g></g>
+</g>
+
+</svg>

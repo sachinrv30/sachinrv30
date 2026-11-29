@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-labelledby="title desc" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <title id="title">Aether Second Brain project card</title>
+  <desc id="desc">An AI-powered personal knowledge system backed by a relational knowledge graph and dashboard. A connected network of notes, concepts, and memory nodes illustrates knowledge organization and retrieval.</desc>
+  <style>
+    .node{transform-box:fill-box;transform-origin:center;animation:nodePulse 7s ease-in-out infinite alternate}
+    .flow{stroke-dasharray:4 8;animation:flow 20s linear infinite}
+    .float{animation:float 8s ease-in-out infinite alternate}
+    @keyframes nodePulse{from{opacity:.58;transform:scale(.94)}to{opacity:1;transform:scale(1.08)}}
+    @keyframes flow{to{stroke-dashoffset:-120}}
+    @keyframes float{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+    @media(prefers-reduced-motion:reduce){.node,.flow,.float{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28152D"/><stop offset=".55" stop-color="#151222"/><stop offset="1" stop-color="#0D101B"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9A8D4"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#D946EF" stop-opacity=".23"/><stop offset="1" stop-color="#D946EF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="1" y="1" width="578" height="298" rx="19" fill="url(#bg)" stroke="#65436C" stroke-opacity=".78"/>
+  <circle cx="455" cy="145" r="154" fill="url(#glow)"/>
+  <path d="M24 62H556" stroke="#FCE7F3" stroke-opacity=".07"/>
+  <g transform="translate(28 22)">
+    <rect width="27" height="27" rx="8" fill="#D946EF" fill-opacity=".14" stroke="#E879F9" stroke-opacity=".68"/>
+    <circle cx="9" cy="9" r="2.3" fill="#F9A8D4"/><circle cx="18" cy="8" r="2.3" fill="#C4B5FD"/><circle cx="13.5" cy="18" r="2.3" fill="#F9A8D4"/>
+    <path d="M10.8 9h4.8M10.2 11l2.2 5M16.5 10l-2 6" stroke="#F5D0FE" stroke-width="1.2"/>
+    <text x="39" y="18" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#F0ABFC">PERSONAL KNOWLEDGE SYSTEM</text>
+  </g>
+  <text x="28" y="105" font-size="24" font-weight="750" fill="#FFF7FC">Aether Second</text>
+  <text x="28" y="134" font-size="24" font-weight="750" fill="#FFF7FC">Brain</text>
+  <rect x="28" y="149" width="62" height="3" rx="1.5" fill="url(#pink)"/>
+  <text x="28" y="180" font-size="12.5" fill="#D6C6DC">An AI-powered knowledge space backed by a</text>
+  <text x="28" y="199" font-size="12.5" fill="#D6C6DC">relational knowledge graph and dashboard.</text>
+  <g transform="translate(28 229)">
+    <rect width="67" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".055" stroke="#E879F9" stroke-opacity=".52"/>
+    <text x="33.5" y="16.5" text-anchor="middle" font-size="10.5" font-weight="650" fill="#FFF7FC">SQLite</text>
+    <rect x="76" width="62" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".055" stroke="#E879F9" stroke-opacity=".52"/>
+    <text x="107" y="16.5" text-anchor="middle" font-size="10.5" font-weight="650" fill="#FFF7FC">HTML</text>
+  </g>
+  <g transform="translate(318 77)">
+    <rect width="236" height="151" rx="14" fill="#120F20" stroke="#D946EF" stroke-opacity=".38"/>
+    <text x="15" y="21" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#BFA8C8">KNOWLEDGE GRAPH / MEMORY MAP</text>
+    <path d="M39 73L91 47 145 70 194 39M39 73L81 116 145 70 190 112M91 47L110 25 194 39M145 70L157 120" fill="none" stroke="#C084FC" stroke-opacity=".65" stroke-width="1.5"/>
+    <path d="M39 73L91 47 145 70 194 39M39 73L81 116 145 70 190 112M91 47L110 25 194 39M145 70L157 120" fill="none" stroke="#F0ABFC" stroke-width="1" class="flow" opacity=".75"/>
+    <g fill="#21162D" stroke="#E879F9" stroke-width="1.5">
+      <circle cx="39" cy="73" r="9"/><circle cx="91" cy="47" r="11"/><circle cx="145" cy="70" r="13"/><circle cx="194" cy="39" r="8"/><circle cx="81" cy="116" r="8"/><circle cx="190" cy="112" r="9"/><circle cx="110" cy="25" r="6"/><circle cx="157" cy="120" r="6"/>
+    </g>
+    <circle cx="145" cy="70" r="5" fill="#F9A8D4" class="node"/><circle cx="91" cy="47" r="4" fill="#C4B5FD" class="node"/><circle cx="190" cy="112" r="3.5" fill="#F9A8D4" class="node"/>
+    <text x="15" y="141" font-size="8" fill="#9B86A8">CONNECTED NOTES · CONCEPTS · RETRIEVAL</text>
+  </g>
+  <g transform="translate(318 239)" class="float">
+    <rect width="105" height="34" rx="8" fill="#21152C" stroke="#D946EF" stroke-opacity=".42"/>
+    <text x="12" y="14" font-size="7.5" letter-spacing=".65" fill="#BFA8C8">KNOWLEDGE</text>
+    <text x="12" y="27" font-size="11.5" font-weight="750" fill="#F5D0FE">CONNECTED</text>
+    <rect x="115" width="121" height="34" rx="8" fill="#21152C" stroke="#A78BFA" stroke-opacity=".42"/>
+    <text x="127" y="14" font-size="7.5" letter-spacing=".65" fill="#BFA8C8">MEMORY MODEL</text>
+    <text x="127" y="27" font-size="11.5" font-weight="750" fill="#DDD6FE">RELATIONAL</text>
+  </g>
+  <text x="550" y="287" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1" fill="#F0ABFC">OPEN REPOSITORY ↗</text>
+</svg>

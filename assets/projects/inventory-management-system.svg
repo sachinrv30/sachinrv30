@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="580" height="300" viewBox="0 0 580 300" role="img" aria-labelledby="title desc">
+<title id="title">Inventory Management System</title>
+<desc id="desc">A premium dark purple inventory dashboard illustration showing stock levels, category distribution, and inventory valuation. Built with React, Node.js, and MongoDB.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111226"/><stop offset="1" stop-color="#21163D"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#8B5CF6" stop-opacity=".25"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+  <style>
+    .label{font:600 7px Arial,sans-serif;letter-spacing:1.5px;fill:#C4B5FD}
+    .small{font:10px Arial,sans-serif;fill:#A7A6C4}
+    .tiny{font:7px Arial,sans-serif;fill:#8887A8}
+    .title{font:700 20px Arial,sans-serif;fill:#F8FAFC}
+    .chip{font:600 8px Arial,sans-serif;fill:#E9D5FF}
+    .metric{font:700 17px Arial,sans-serif;fill:#F8FAFC}
+
+    @media (prefers-reduced-motion: reduce) {
+      animate { display: none; }
+    }
+  </style>
+</defs>
+<rect width="580" height="300" rx="16" fill="url(#bg)"/>
+<rect x="1" y="1" width="578" height="298" rx="15" fill="none" stroke="#8B5CF6" stroke-opacity=".35"/>
+<circle cx="480" cy="135" r="155" fill="url(#glow)"/>
+<path d="M22 27h28M22 27v28M558 27h-28M558 27v28M22 273h28M22 273v-28M558 273h-28M558 273v-28" stroke="#A78BFA" stroke-opacity=".45" fill="none"/>
+<!-- left copy -->
+<rect x="30" y="39" width="7" height="7" rx="2" fill="#A78BFA"/>
+<text x="45" y="46" class="label">INVENTORY INTELLIGENCE</text>
+<text x="30" y="91" class="title">Inventory</text>
+<text x="30" y="115" class="title">Management</text>
+<path d="M30 130h218" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="30" y="153" class="small">Track stock. Understand value.</text>
+<text x="30" y="168" class="small">Make inventory decisions with clarity.</text>
+<!-- chips -->
+<g transform="translate(30 202)">
+ <rect width="57" height="22" rx="11" fill="#302451" stroke="#8B5CF6" stroke-opacity=".7"/><text x="28.5" y="14" text-anchor="middle" class="chip">React</text>
+ <rect x="65" width="72" height="22" rx="11" fill="#302451" stroke="#8B5CF6" stroke-opacity=".7"/><text x="101" y="14" text-anchor="middle" class="chip">Node.js</text>
+ <rect x="145" width="78" height="22" rx="11" fill="#302451" stroke="#8B5CF6" stroke-opacity=".7"/><text x="184" y="14" text-anchor="middle" class="chip">MongoDB</text>
+</g>
+<text x="30" y="263" class="tiny">FULL-STACK INVENTORY PLATFORM</text>
+<!-- right dashboard -->
+<g transform="translate(278 36)">
+ <rect x="0" y="0" width="270" height="218" rx="12" fill="#0D1020" stroke="#7560B5" stroke-opacity=".55"/>
+ <path d="M0 33h270" stroke="#343052"/>
+ <circle cx="16" cy="16" r="3" fill="#A78BFA"/><circle cx="27" cy="16" r="3" fill="#7C3AED"/><circle cx="38" cy="16" r="3" fill="#4F46E5"/>
+ <text x="54" y="19" class="tiny">INVENTORY OVERVIEW</text>
+ <text x="15" y="53" class="tiny">TOTAL STOCK VALUE</text>
+ <text x="15" y="77" class="metric">$128.4K</text>
+ <rect x="192" y="44" width="62" height="36" rx="7" fill="#211A3A" stroke="#6D55A8" stroke-opacity=".5"/>
+ <text x="202" y="57" class="tiny">ITEMS</text><text x="202" y="71" font-family="Arial" font-size="13" font-weight="700" fill="#DDD6FE">1,284</text>
+ <text x="15" y="104" class="tiny">STOCK BY CATEGORY</text>
+ <g transform="translate(15 116)">
+  <rect x="0" y="0" width="238" height="65" rx="7" fill="#17172B"/>
+  <path d="M12 51H226" stroke="#3B3455"/>
+  <rect x="22" y="23" width="22" height="28" rx="3" fill="#8B5CF6"/>
+  <rect x="56" y="12" width="22" height="39" rx="3" fill="#A78BFA"/>
+  <rect x="90" y="29" width="22" height="22" rx="3" fill="#7C3AED"/>
+  <rect x="124" y="18" width="22" height="33" rx="3" fill="#9F7AEA"/>
+  <rect x="158" y="8" width="22" height="43" rx="3" fill="#6366F1"/>
+  <rect x="192" y="33" width="22" height="18" rx="3" fill="#C4B5FD"/>
+  <path d="M22 18L67 7L101 24L135 13L169 3L203 28" stroke="#DDD6FE" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-dasharray="3 4" opacity=".7"/>
+ </g>
+ <g transform="translate(15 192)">
+  <circle cx="5" cy="5" r="3" fill="#A78BFA"/><text x="14" y="8" class="tiny">Electronics</text>
+  <circle cx="91" cy="5" r="3" fill="#7C3AED"/><text x="100" y="8" class="tiny">Accessories</text>
+  <circle cx="184" cy="5" r="3" fill="#6366F1"/><text x="193" y="8" class="tiny">Other</text>
+ </g>
+</g>
+<text x="548" y="281" text-anchor="end" font-family="Arial" font-size="8" font-weight="700" letter-spacing="1" fill="#C4B5FD">OPEN REPOSITORY ↗</text>
+<circle cx="522" cy="280" r="2" fill="#A78BFA">
+ <animate attributeName="opacity" values=".35;1;.35" dur="3.2s" repeatCount="indefinite"/>
+</circle>
+</svg>
