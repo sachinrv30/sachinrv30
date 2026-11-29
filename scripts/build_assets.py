@@ -292,33 +292,58 @@ def chip(x: float, y: float, w: float, label: str, solid: bool) -> str:
 
 
 def stack() -> str:
-    W, PAD, GAP, COLS = 560, 20, 20, 2
+    """Render a compact, premium technology landscape with clearer hierarchy."""
+    W, PAD, GAP, COLS = 560, 20, 16, 2
     card_w = (W - 2 * PAD - (COLS - 1) * GAP) / COLS
     inner = card_w - 36
+    accents = [CYAN, ICE, VIOLET, CYAN, VIOLET, ICE]
     laid = [flow(items, inner) for _, items in STACK]
-    parts, y = [], PAD
+    parts = [
+        f'<defs>'
+        f'<linearGradient id="stack-bg" x1="0" y1="0" x2="1" y2="1">{stop(0, "#0B1220")}{stop(1, OBSIDIAN)}</linearGradient>'
+        f'<linearGradient id="stack-border" x1="0" y1="0" x2="1" y2="0">{stop(0, CYAN, .48)}{stop(.5, VIOLET, .5)}{stop(1, ICE, .48)}</linearGradient>'
+        f'</defs>',
+        f'<rect width="{W}" height="20" fill="{OBSIDIAN}"/>'
+    ]
+    y = PAD
     for r in range(0, len(STACK), COLS):
         group = laid[r:r + COLS]
-        card_h = 58 + max(g[1] for g in group) * (CHIP_H + CHIP_GAP) - CHIP_GAP + 20
+        card_h = 66 + max(g[1] for g in group) * (CHIP_H + CHIP_GAP) - CHIP_GAP + 18
         for c, (placed, _) in enumerate(group):
-            name = STACK[r + c][0]
+            idx = r + c
+            name = STACK[idx][0]
+            accent = accents[idx]
             x0 = PAD + c * (card_w + GAP)
-            chips = "".join(chip(round(x0 + 18 + px, 1), y + 58 + py, w, lab, s) for px, py, w, lab, s in placed)
+            # Distinctive category marker and fine accent rule.
             parts.append(
-                f'<rect x="{x0}" y="{y}" width="{card_w}" height="{card_h}" rx="14" fill="{NAVY}" stroke="{LINE}"/>'
-                f'<text x="{x0 + 18}" y="{y + 36}" font-size="18" font-weight="600" fill="{WHITE}">{escape(name)}</text>'
-                f"{chips}")
+                f'<rect x="{x0}" y="{y}" width="{card_w}" height="{card_h}" rx="15" fill="url(#stack-bg)" stroke="{LINE}"/>'
+                f'<path d="M{x0+15} {y+1}h{card_w-30}" stroke="{accent}" stroke-opacity=".65" stroke-width="1.5"/>'
+                f'<circle cx="{x0+25}" cy="{y+31}" r="10" fill="{accent}" fill-opacity=".12" stroke="{accent}" stroke-opacity=".65"/>'
+                f'<circle cx="{x0+25}" cy="{y+31}" r="3" fill="{accent}"/>'
+                f'<text x="{x0+44}" y="{y+37}" font-size="17" font-weight="650" fill="{WHITE}">{escape(name)}</text>'
+            )
+            chips = "".join(
+                chip(round(x0 + 18 + px, 1), y + 62 + py, w, lab, solid)
+                for px, py, w, lab, solid in placed
+            )
+            parts.append(chips)
         y += card_h + GAP
+    legend_y = y + 2
     parts.append(
-        f'<rect x="{PAD}" y="{y - 3}" width="34" height="18" rx="5" fill="{CYAN}" fill-opacity=".10" stroke="{CYAN}" stroke-opacity=".6"/>'
-        f'<text x="{PAD + 44}" y="{y + 11}" font-size="14" fill="{MUTED}">Used in my public projects</text>'
-        f'<rect x="{PAD + 250}" y="{y - 3}" width="34" height="18" rx="5" fill="none" stroke="{DIM}" stroke-dasharray="3 3"/>'
-        f'<text x="{PAD + 294}" y="{y + 11}" font-size="14" fill="{MUTED}">Studied and in progress</text>')
-    H = int(y + 36)
+        f'<rect x="{PAD}" y="{legend_y}" width="30" height="16" rx="5" fill="{CYAN}" fill-opacity=".10" stroke="{CYAN}" stroke-opacity=".65"/>'
+        f'<text x="{PAD+40}" y="{legend_y+12}" font-size="12.5" fill="{MUTED}">Used in public projects</text>'
+        f'<rect x="{PAD+274}" y="{legend_y}" width="30" height="16" rx="5" fill="none" stroke="{DIM}" stroke-dasharray="3 3"/>'
+        f'<text x="{PAD+314}" y="{legend_y+12}" font-size="12.5" fill="{MUTED}">Learning / exploring</text>'
+    )
+    H = int(legend_y + 34)
     body = f'<rect width="{W}" height="{H}" rx="16" fill="{OBSIDIAN}"/>' + "".join(parts)
-    return svg(W, H, "Technology stack",
-               "Six categories of tools: languages, frontend, backend, databases, AI and data, and tools. "
-               "Filled chips are used in public projects; outlined chips are studied or in progress.", body)
+    style = """
+    .cardline{animation:cardline 12s ease-in-out infinite alternate}
+    @keyframes cardline{from{opacity:.25}to{opacity:.8}}
+    """ + REDUCED
+    return svg(W, H, "Technology landscape",
+               "Six technology categories with filled chips for technologies represented in public projects and outlined chips for learning or exploration.",
+               body, style=style)
 
 
 # --------------------------------------------------------------------------
@@ -418,45 +443,62 @@ def ticker(animated: bool = True) -> str:
 # FEATURED PROJECT CARDS (linked visual cards for the profile README)
 # --------------------------------------------------------------------------
 def project_card(category: str, title: str, description: str, stack_labels: list[str], accent: str, animated: bool = True) -> str:
+    """Create a polished project tile with a quiet technical motif."""
     W, H = 580, 250
     css = """
-.shimmer{stroke-dasharray:180 1100;animation:shimmer 8s linear infinite}
-.glow{animation:glow 7s ease-in-out infinite alternate}
-@keyframes shimmer{from{stroke-dashoffset:0}to{stroke-dashoffset:-1280}}
-@keyframes glow{from{opacity:.08}to{opacity:.22}}
+.edge{stroke-dasharray:170 1180;animation:edge 10s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite alternate}
+@keyframes edge{from{stroke-dashoffset:0}to{stroke-dashoffset:-1350}}
+@keyframes pulse{from{opacity:.25;transform:scale(.96)}to{opacity:.68;transform:scale(1.04)}}
 """ + REDUCED
-    lines = textwrap.wrap(description, width=58)[:2]
-    desc_svg = ''.join(f'<text x="30" y="{127 + i * 22}" font-size="15" fill="{MUTED}">{escape(line)}</text>' for i, line in enumerate(lines))
+    lines = textwrap.wrap(description, width=48)[:2]
+    desc_svg = ''.join(f'<text x="30" y="128" font-size="14" fill="{MUTED}">{escape(line)}</text>' if i == 0 else f'<text x="30" y="149" font-size="14" fill="{MUTED}">{escape(line)}</text>' for i, line in enumerate(lines))
     chips=[]
     cx=30
     for label in stack_labels:
-        width=min(150, max(62, len(label)*8 + 24))
-        chips.append(f'<rect x="{cx}" y="184" width="{width}" height="28" rx="14" fill="{NAVY}" stroke="{accent}" stroke-opacity=".55"/>')
-        chips.append(f'<text x="{cx + width/2}" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="{WHITE}">{escape(label)}</text>')
-        cx += width + 9
-        if cx > 530:
+        width=min(132, max(62, len(label)*7 + 24))
+        if cx + width > 410:
             break
+        chips.append(f'<rect x="{cx}" y="185" width="{width}" height="27" rx="13.5" fill="{NAVY}" stroke="{accent}" stroke-opacity=".58"/>')
+        chips.append(f'<circle cx="{cx+12}" cy="198.5" r="2.5" fill="{accent}"/>')
+        chips.append(f'<text x="{cx+22}" y="202.5" font-size="11.5" font-weight="600" fill="{WHITE}">{escape(label)}</text>')
+        cx += width + 8
+    # Abstract system diagram: no fabricated product screenshot or metrics.
+    motif = f"""
+    <g opacity=".92">
+      <circle class="pulse a" cx="492" cy="116" r="72" fill="none" stroke="{accent}" stroke-opacity=".16" stroke-width="1"/>
+      <circle cx="492" cy="116" r="53" fill="none" stroke="{accent}" stroke-opacity=".38" stroke-dasharray="2 7"/>
+      <circle cx="492" cy="116" r="31" fill="{accent}" fill-opacity=".07" stroke="{accent}" stroke-opacity=".48"/>
+      <path d="M430 116H554 M492 54V178 M448 72L536 160 M536 72L448 160" stroke="{accent}" stroke-opacity=".24" stroke-width="1"/>
+      <path d="M444 102L474 116L444 130 M540 102L510 116L540 130" fill="none" stroke="{accent}" stroke-width="1.5" stroke-opacity=".7"/>
+      <circle cx="492" cy="116" r="6" fill="{accent}"/>
+      <circle cx="448" cy="72" r="3" fill="{VIOLET}"/><circle cx="536" cy="72" r="3" fill="{ICE}"/>
+      <circle cx="448" cy="160" r="3" fill="{ICE}"/><circle cx="536" cy="160" r="3" fill="{VIOLET}"/>
+    </g>
+    """
     body=f"""
 <defs>
   <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">{stop(0, "#111D30")}{stop(1, OBSIDIAN)}</linearGradient>
-  <radialGradient id="cardglow">{stop(0, accent, .85)}{stop(1, accent, 0)}</radialGradient>
-  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0">{stop(0, accent, .75)}{stop(.5, VIOLET, .65)}{stop(1, accent, .75)}</linearGradient>
+  <radialGradient id="cardglow">{stop(0, accent, .24)}{stop(1, accent, 0)}</radialGradient>
+  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0">{stop(0, accent, .8)}{stop(.5, VIOLET, .7)}{stop(1, ICE, .65)}</linearGradient>
   <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
 </defs>
 <g clip-path="url(#cardclip)">
   <rect width="580" height="250" rx="18" fill="url(#cardbg)"/>
-  <circle class="glow a" cx="550" cy="18" r="150" fill="url(#cardglow)"/>
+  <circle cx="510" cy="118" r="150" fill="url(#cardglow)"/>
+  {motif}
   <path d="M30 28h26" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>
-  <text x="68" y="33" font-size="12" font-weight="700" letter-spacing="1.7" fill="{accent}">{escape(category.upper())}</text>
-  <text x="30" y="88" font-size="29" font-weight="750" fill="{WHITE}">{escape(title)}</text>
+  <text x="68" y="33" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="{accent}">{escape(category.upper())}</text>
+  <text x="30" y="88" font-size="25" font-weight="750" fill="{WHITE}">{escape(title)}</text>
   {desc_svg}
   {''.join(chips)}
-  <text x="548" y="224" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1" fill="{accent}">VIEW REPOSITORY</text>
+  <text x="548" y="226" text-anchor="end" font-size="10.5" font-weight="700" letter-spacing=".8" fill="{accent}">OPEN REPOSITORY</text>
 </g>
 <rect x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="{LINE}" stroke-width="1.2"/>
-<rect class="shimmer a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+<rect class="edge a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.4"/>
 """
     return svg(W, H, f"{title} project card", description, body, style=css if animated else "")
+
 
 # --------------------------------------------------------------------------
 # FOOTER, DIVIDER, BUTTONS

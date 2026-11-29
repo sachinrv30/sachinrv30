@@ -2,29 +2,41 @@
 <title id="t">Inventory Management project card</title>
 <desc id="d">Inventory platform with stock valuation metrics and category-level breakdowns.</desc>
 <style>
-.shimmer{stroke-dasharray:180 1100;animation:shimmer 8s linear infinite}
-.glow{animation:glow 7s ease-in-out infinite alternate}
-@keyframes shimmer{from{stroke-dashoffset:0}to{stroke-dashoffset:-1280}}
-@keyframes glow{from{opacity:.08}to{opacity:.22}}
+.edge{stroke-dasharray:170 1180;animation:edge 10s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite alternate}
+@keyframes edge{from{stroke-dashoffset:0}to{stroke-dashoffset:-1350}}
+@keyframes pulse{from{opacity:.25;transform:scale(.96)}to{opacity:.68;transform:scale(1.04)}}
 @media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
 
 <defs>
   <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111D30" stop-opacity="1"/><stop offset="1" stop-color="#080B12" stop-opacity="1"/></linearGradient>
-  <radialGradient id="cardglow"><stop offset="0" stop-color="#60A5FA" stop-opacity="0.85"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient>
-  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60A5FA" stop-opacity="0.75"/><stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.65"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.75"/></linearGradient>
+  <radialGradient id="cardglow"><stop offset="0" stop-color="#60A5FA" stop-opacity="0.24"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient>
+  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60A5FA" stop-opacity="0.8"/><stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.7"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.65"/></linearGradient>
   <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
 </defs>
 <g clip-path="url(#cardclip)">
   <rect width="580" height="250" rx="18" fill="url(#cardbg)"/>
-  <circle class="glow a" cx="550" cy="18" r="150" fill="url(#cardglow)"/>
+  <circle cx="510" cy="118" r="150" fill="url(#cardglow)"/>
+  
+    <g opacity=".92">
+      <circle class="pulse a" cx="492" cy="116" r="72" fill="none" stroke="#60A5FA" stroke-opacity=".16" stroke-width="1"/>
+      <circle cx="492" cy="116" r="53" fill="none" stroke="#60A5FA" stroke-opacity=".38" stroke-dasharray="2 7"/>
+      <circle cx="492" cy="116" r="31" fill="#60A5FA" fill-opacity=".07" stroke="#60A5FA" stroke-opacity=".48"/>
+      <path d="M430 116H554 M492 54V178 M448 72L536 160 M536 72L448 160" stroke="#60A5FA" stroke-opacity=".24" stroke-width="1"/>
+      <path d="M444 102L474 116L444 130 M540 102L510 116L540 130" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-opacity=".7"/>
+      <circle cx="492" cy="116" r="6" fill="#60A5FA"/>
+      <circle cx="448" cy="72" r="3" fill="#A78BFA"/><circle cx="536" cy="72" r="3" fill="#60A5FA"/>
+      <circle cx="448" cy="160" r="3" fill="#60A5FA"/><circle cx="536" cy="160" r="3" fill="#A78BFA"/>
+    </g>
+    
   <path d="M30 28h26" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
-  <text x="68" y="33" font-size="12" font-weight="700" letter-spacing="1.7" fill="#60A5FA">FULL-STACK APPLICATION</text>
-  <text x="30" y="88" font-size="29" font-weight="750" fill="#F8FAFC">Inventory Management</text>
-  <text x="30" y="127" font-size="15" fill="#94A3B8">Inventory platform with stock valuation metrics and</text><text x="30" y="149" font-size="15" fill="#94A3B8">category-level breakdowns.</text>
-  <rect x="30" y="184" width="64" height="28" rx="14" fill="#0D1422" stroke="#60A5FA" stroke-opacity=".55"/><text x="62.0" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#F8FAFC">React</text><rect x="103" y="184" width="80" height="28" rx="14" fill="#0D1422" stroke="#60A5FA" stroke-opacity=".55"/><text x="143.0" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#F8FAFC">Node.js</text><rect x="192" y="184" width="80" height="28" rx="14" fill="#0D1422" stroke="#60A5FA" stroke-opacity=".55"/><text x="232.0" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#F8FAFC">MongoDB</text>
-  <text x="548" y="224" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1" fill="#60A5FA">VIEW REPOSITORY</text>
+  <text x="68" y="33" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#60A5FA">FULL-STACK APPLICATION</text>
+  <text x="30" y="88" font-size="25" font-weight="750" fill="#F8FAFC">Inventory Management</text>
+  <text x="30" y="128" font-size="14" fill="#94A3B8">Inventory platform with stock valuation metrics</text><text x="30" y="149" font-size="14" fill="#94A3B8">and category-level breakdowns.</text>
+  <rect x="30" y="185" width="62" height="27" rx="13.5" fill="#0D1422" stroke="#60A5FA" stroke-opacity=".58"/><circle cx="42" cy="198.5" r="2.5" fill="#60A5FA"/><text x="52" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">React</text><rect x="100" y="185" width="73" height="27" rx="13.5" fill="#0D1422" stroke="#60A5FA" stroke-opacity=".58"/><circle cx="112" cy="198.5" r="2.5" fill="#60A5FA"/><text x="122" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">Node.js</text><rect x="181" y="185" width="73" height="27" rx="13.5" fill="#0D1422" stroke="#60A5FA" stroke-opacity=".58"/><circle cx="193" cy="198.5" r="2.5" fill="#60A5FA"/><text x="203" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">MongoDB</text>
+  <text x="548" y="226" text-anchor="end" font-size="10.5" font-weight="700" letter-spacing=".8" fill="#60A5FA">OPEN REPOSITORY</text>
 </g>
 <rect x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="#1E293B" stroke-width="1.2"/>
-<rect class="shimmer a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+<rect class="edge a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.4"/>
 
 </svg>
