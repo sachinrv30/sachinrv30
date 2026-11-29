@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 20" role="separator" aria-labelledby="t d" font-family="'SF Pro Display','Inter','Segoe UI','Helvetica Neue',Arial,sans-serif">
+<title id="t">Section divider</title>
+<desc id="d">A thin gradient line from cyan to violet with a small diamond at the center.</desc>
+<style>
+.run{stroke-dasharray:60 1160;animation:run 9s linear infinite}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-1220}}
+@media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
+
+<defs>
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="0"/><stop offset="0.25" stop-color="#22D3EE" stop-opacity="1"/><stop offset="0.75" stop-color="#A78BFA" stop-opacity="1"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M0 10H1200" stroke="url(#g)" stroke-width="1.5" stroke-opacity=".75" fill="none"/>
+<path class="run a hide-rm" d="M0 10H1200" stroke="#E0F7FF" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M600 4l6 6-6 6-6-6z" fill="#22D3EE" fill-opacity=".9"/>
+
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img" aria-labelledby="t d" font-family="'SF Pro Display','Inter','Segoe UI','Helvetica Neue',Arial,sans-serif">
+<title id="t">Sachin RV, closing banner</title>
+<desc id="d">The closing line, Built to be read, run, and maintained, beneath a thin cyan-to-violet rule with a slow moving highlight.</desc>
+<style>
+.glide{animation:glide 7s ease-in-out infinite}
+@keyframes glide{from{transform:translateX(-210px)}to{transform:translateX(640px)}}
+@media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
+
+<defs>
+  <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="660" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="0"/><stop offset="0.3" stop-color="#22D3EE" stop-opacity="0.7"/><stop offset="0.7" stop-color="#A78BFA" stop-opacity="0.7"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hl"><stop offset="0" stop-color="#F8FAFC" stop-opacity="0"/><stop offset="0.5" stop-color="#F8FAFC" stop-opacity="0.95"/><stop offset="1" stop-color="#F8FAFC" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.14"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+  <clipPath id="line"><rect x="60" y="40" width="600" height="8"/></clipPath>
+  <clipPath id="clip"><rect width="720" height="170" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+  <rect width="720" height="170" fill="#080B12"/>
+  <ellipse cx="360" cy="44" rx="330" ry="52" fill="url(#glow)"/>
+  <rect x="60" y="43" width="600" height="2" fill="url(#base)"/>
+  <g clip-path="url(#line)"><rect class="glide a" x="60" y="42" width="170" height="4" fill="url(#hl)" opacity=".8"/></g>
+  <text x="360" y="100" text-anchor="middle" font-size="26" font-weight="600" fill="#F8FAFC">Built to be read, run, and maintained.</text>
+  <text x="360" y="134" text-anchor="middle" font-size="16" fill="#94A3B8">Sachin RV, AI and software developer, Bengaluru, India</text>
+</g>
+
+</svg>

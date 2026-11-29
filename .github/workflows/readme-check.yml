@@ -1,0 +1,72 @@
+name: README checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * 1" # weekly link check, Monday 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          config: .markdownlint.json
+          globs: |
+            README.md
+            docs/**/*.md
+            templates/**/*.md
+
+  assets:
+    name: SVG validity, size, and sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SVG markup
+        run: |
+          sudo apt-get install -y --no-install-recommends libxml2-utils
+          find assets -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
+
+      - name: Enforce size budget (50 KB per file)
+        run: |
+          too_big=$(find assets -name '*.svg' -size +50k)
+          if [ -n "$too_big" ]; then
+            echo "::error::SVG files over 50 KB:"; echo "$too_big"; exit 1
+          fi
+
+      - name: Check generated assets are committed
+        run: |
+          python3 scripts/build_assets.py
+          git diff --exit-code -- assets \
+            || { echo "::error::assets/ is out of date. Run python scripts/build_assets.py and commit."; exit 1; }
+
+  links:
+    name: Link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200,206,429
+            --exclude 'raw.githubusercontent.com/sachinrv30/sachinrv30/output'
+            --exclude 'linkedin.com'
+            README.md docs/*.md
+          fail: true
