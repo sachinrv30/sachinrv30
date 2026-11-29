@@ -16,17 +16,24 @@ Open <https://github.com/sachinrv30/sachinrv30>.
 ```bash
 git clone https://github.com/sachinrv30/sachinrv30.git
 cd sachinrv30
+```
 
-# Preserve whatever is there today
+For a repository that already has commits, preserve the current state and branch
+from its default branch (replace `main` if your default branch has another name):
+
+```bash
 git switch -c backup/pre-redesign
 git push -u origin backup/pre-redesign
-
-# Do the work on a dedicated branch
 git switch main
 git switch -c profile-redesign
 ```
 
-For a brand-new empty repository, skip the backup branch.
+For a brand-new empty repository, there is no branch to back up or switch back to.
+Create the first working branch directly:
+
+```bash
+git switch -c profile-redesign
+```
 
 ## 3. Add the files
 
@@ -52,16 +59,19 @@ Only needed after editing `scripts/build_assets.py`.
 python3 scripts/build_assets.py
 ```
 
-## 6. Commit, push the branch, and open a pull request
+## 6. Commit and publish
 
 ```bash
 git add .
-git commit -m "feat: redesign profile with SVG identity and automation"
+git commit -m "feat: upgrade animated developer profile"
 git push -u origin profile-redesign
 ```
 
-Open a pull request on GitHub. The **README checks** workflow runs on it. Merge when
-it passes. Do not force-push.
+If `main` already contains a commit, open a pull request and merge after checks pass.
+For a brand-new empty profile repository, the first commit is on
+`profile-redesign`; publish that initial commit as the default branch in GitHub
+Settings, or push it to `main` with `git push origin profile-redesign:main` and set
+`main` as the default branch. Do not force-push.
 
 ## 7. Run the snake workflow
 

@@ -73,9 +73,9 @@ Labels use sentence case. Metadata is separated by commas, not symbols.
 
 ## Motion
 
-Motion is used in four places only: the hero lattice, the hero rule, the divider,
-and the footer line. Each has a single job: show that the lattice is connected, or
-mark a boundary.
+Motion is deliberately restrained: the hero lattice, hero rule, kinetic ticker,
+project-card edge highlights, section divider, and footer line. Each animation is
+slow, non-flashing, and decorative; the content remains readable when motion is off.
 
 | Rule | Value |
 | :-- | :-- |
@@ -96,6 +96,9 @@ mark a boundary.
 | `assets/hero/hero-mobile-static.svg` | Portrait static hero |
 | `assets/stack/focus.svg` | Six engineering focus areas |
 | `assets/stack/stack.svg` | Technology by category |
+| `assets/hero/kinetic-strip.svg` | Seamless animated scrolling focus ticker |
+| `assets/hero/kinetic-strip-static.svg` | Static ticker fallback |
+| `assets/projects/*.svg` | Animated, linked visual project cards |
 | `assets/dividers/gradient-divider.svg` | Section separator, reusable in project READMEs |
 | `assets/footer/footer.svg` | Closing banner |
 | `assets/icons/connect-*.svg` | Social buttons |
@@ -111,8 +114,8 @@ you are learning.
 
 | Left out | Why |
 | :-- | :-- |
-| Typing animation | Needs a third-party image service that can fail or rate-limit. The hero already carries the motion. |
-| GitHub stats cards and streak widgets | Third-party, rate-limited, and the current numbers would not help a first impression. Add them once the account has more history. |
+| Typing animation | A scrolling ticker communicates the same engineering themes without relying on a third-party service. |
+| Third-party stats cards and streak widgets | Avoid external rate limits and unverified metrics. The contribution snake is the activity visual; add more only when they improve the story. |
 | Visitor counters, emoji rows, badge walls | Decoration without information |
 | Screenshots | Add only real project screenshots, in the project phase |
 

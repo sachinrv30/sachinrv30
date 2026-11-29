@@ -1,12 +1,12 @@
-# <Project name>
+# PROJECT_NAME
 
 > One sentence that says what this project does and who it is for.
 
 <!-- Header image: add assets/<project>.svg in the project phase. Skip screenshots unless they are real. -->
 
-![Language](https://img.shields.io/badge/language-<name>-22D3EE?style=flat-square&labelColor=0D1422)
-![Status](https://img.shields.io/badge/status-<active|archived>-A78BFA?style=flat-square&labelColor=0D1422)
-![License](https://img.shields.io/badge/license-<name>-60A5FA?style=flat-square&labelColor=0D1422)
+![Language](https://img.shields.io/badge/language-LANGUAGE-22D3EE?style=flat-square&labelColor=0D1422)
+![Status](https://img.shields.io/badge/status-STATUS-A78BFA?style=flat-square&labelColor=0D1422)
+![License](https://img.shields.io/badge/license-LICENSE-60A5FA?style=flat-square&labelColor=0D1422)
 
 ## Overview
 
@@ -57,9 +57,11 @@ flowchart LR
 
 ```bash
 git clone https://github.com/sachinrv30/<repo>.git
-cd <repo>
+cd REPOSITORY_NAME
 # install dependencies with the exact command this project uses
 ```
+
+Replace `PROJECT_NAME`, `LANGUAGE`, `STATUS`, `LICENSE`, and `REPOSITORY_NAME` with real values before publishing.
 
 ### Configuration
 

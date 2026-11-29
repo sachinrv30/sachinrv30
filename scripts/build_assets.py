@@ -367,6 +367,97 @@ def focus() -> str:
                "backend systems, intelligent automation, and research experimentation.", "".join(parts))
 
 
+
+# --------------------------------------------------------------------------
+# KINETIC TICKER (animated scrolling identity strip + static fallback)
+# --------------------------------------------------------------------------
+TICKER_CSS = """
+.marquee{animation:marquee 34s linear infinite}
+.dot{animation:dotpulse 2.8s ease-in-out infinite}
+@keyframes marquee{to{transform:translateX(-1200px)}}
+@keyframes dotpulse{0%,100%{opacity:.45}50%{opacity:1}}
+""" + REDUCED
+
+def ticker(animated: bool = True) -> str:
+    W, H = 1200, 76
+    labels = ["AI ENGINEERING", "FULL-STACK", "MACHINE LEARNING",
+              "INTELLIGENT AUTOMATION", "AI RESEARCH"]
+    positions = [34, 250, 430, 675, 970]
+    segment = []
+    for i, (x, label) in enumerate(zip(positions, labels)):
+        dot_class = "dot a" if animated else "dot"
+        segment.append(f'<circle class="{dot_class}" cx="{x}" cy="38" r="3.5" fill="{CYAN if i % 2 == 0 else VIOLET}" style="animation-delay:{-i * .35:.2f}s"/>')
+        segment.append(f'<text x="{x + 18}" y="43" font-size="15" font-weight="650" letter-spacing="1.2" fill="{WHITE}">{escape(label)}</text>')
+    one = ''.join(segment)
+    # Two identical tracks make the loop seamless at the wrap point.
+    moving = (f'<g class="marquee a" aria-hidden="true">{one}'
+              f'<g transform="translate(1200 0)">{one}</g></g>') if animated else one
+    body = f"""
+<defs>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+    {stop(0, OBSIDIAN)}{stop(.16, NAVY)}{stop(.84, NAVY)}{stop(1, OBSIDIAN)}
+  </linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+    {stop(0, CYAN, .08)}{stop(.5, VIOLET, .55)}{stop(1, CYAN, .08)}
+  </linearGradient>
+  <clipPath id="ticker-clip"><rect width="{W}" height="{H}" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#ticker-clip)">
+  <rect width="{W}" height="{H}" rx="14" fill="{OBSIDIAN}"/>
+  <rect x="0" y="1" width="{W}" height="74" rx="14" fill="url(#edge)" stroke="{LINE}"/>
+  <path d="M0 8H1200 M0 68H1200" stroke="url(#line)" stroke-width="1"/>
+  {moving}
+</g>
+"""
+    return svg(W, H, "Scrolling engineering focus",
+               "A dark cyan and violet animated ticker showing AI engineering, full-stack systems, machine learning, intelligent automation, and research.",
+               body, style=TICKER_CSS if animated else "")
+
+
+# --------------------------------------------------------------------------
+# FEATURED PROJECT CARDS (linked visual cards for the profile README)
+# --------------------------------------------------------------------------
+def project_card(category: str, title: str, description: str, stack_labels: list[str], accent: str, animated: bool = True) -> str:
+    W, H = 580, 250
+    css = """
+.shimmer{stroke-dasharray:180 1100;animation:shimmer 8s linear infinite}
+.glow{animation:glow 7s ease-in-out infinite alternate}
+@keyframes shimmer{from{stroke-dashoffset:0}to{stroke-dashoffset:-1280}}
+@keyframes glow{from{opacity:.08}to{opacity:.22}}
+""" + REDUCED
+    lines = textwrap.wrap(description, width=58)[:2]
+    desc_svg = ''.join(f'<text x="30" y="{127 + i * 22}" font-size="15" fill="{MUTED}">{escape(line)}</text>' for i, line in enumerate(lines))
+    chips=[]
+    cx=30
+    for label in stack_labels:
+        width=min(150, max(62, len(label)*8 + 24))
+        chips.append(f'<rect x="{cx}" y="184" width="{width}" height="28" rx="14" fill="{NAVY}" stroke="{accent}" stroke-opacity=".55"/>')
+        chips.append(f'<text x="{cx + width/2}" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="{WHITE}">{escape(label)}</text>')
+        cx += width + 9
+        if cx > 530:
+            break
+    body=f"""
+<defs>
+  <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">{stop(0, "#111D30")}{stop(1, OBSIDIAN)}</linearGradient>
+  <radialGradient id="cardglow">{stop(0, accent, .85)}{stop(1, accent, 0)}</radialGradient>
+  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0">{stop(0, accent, .75)}{stop(.5, VIOLET, .65)}{stop(1, accent, .75)}</linearGradient>
+  <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
+</defs>
+<g clip-path="url(#cardclip)">
+  <rect width="580" height="250" rx="18" fill="url(#cardbg)"/>
+  <circle class="glow a" cx="550" cy="18" r="150" fill="url(#cardglow)"/>
+  <path d="M30 28h26" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>
+  <text x="68" y="33" font-size="12" font-weight="700" letter-spacing="1.7" fill="{accent}">{escape(category.upper())}</text>
+  <text x="30" y="88" font-size="29" font-weight="750" fill="{WHITE}">{escape(title)}</text>
+  {desc_svg}
+  {''.join(chips)}
+  <text x="548" y="224" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1" fill="{accent}">VIEW REPOSITORY</text>
+</g>
+<rect x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="{LINE}" stroke-width="1.2"/>
+<rect class="shimmer a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+"""
+    return svg(W, H, f"{title} project card", description, body, style=css if animated else "")
+
 # --------------------------------------------------------------------------
 # FOOTER, DIVIDER, BUTTONS
 # --------------------------------------------------------------------------
@@ -436,6 +527,24 @@ def main() -> None:
     write("hero/hero-mobile-static.svg", hero(False, mobile=True))
     write("stack/stack.svg", stack())
     write("stack/focus.svg", focus())
+    write("hero/kinetic-strip.svg", ticker(True))
+    write("hero/kinetic-strip-static.svg", ticker(False))
+    write("projects/aiops-incident-predictor.svg", project_card(
+        "AI / OPERATIONS", "AIOps Incident Predictor",
+        "Classifies incidents, predicts failures 30 minutes ahead, and recommends SRE runbooks.",
+        ["Python", "FastAPI", "Docker"], CYAN))
+    write("projects/aether-second-brain.svg", project_card(
+        "AI / KNOWLEDGE SYSTEMS", "Aether Second Brain",
+        "An autonomous AI second brain backed by a relational knowledge graph and dashboard.",
+        ["SQLite", "HTML"], VIOLET))
+    write("projects/inventory-management-system.svg", project_card(
+        "FULL-STACK APPLICATION", "Inventory Management",
+        "Inventory platform with stock valuation metrics and category-level breakdowns.",
+        ["React", "Node.js", "MongoDB"], ICE))
+    write("projects/mackart.svg", project_card(
+        "E-COMMERCE", "MacKart",
+        "An e-commerce experience for Apple and Mac products with authentication and catalog browsing.",
+        ["Flask", "HTML"], CYAN))
     write("footer/footer.svg", footer(True))
     write("dividers/gradient-divider.svg", divider())
     for fname, label, accent, w, title in BUTTONS:

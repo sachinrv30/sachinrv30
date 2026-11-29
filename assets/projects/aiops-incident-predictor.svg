@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-labelledby="t d" font-family="'SF Pro Display','Inter','Segoe UI','Helvetica Neue',Arial,sans-serif">
+<title id="t">AIOps Incident Predictor project card</title>
+<desc id="d">Classifies incidents, predicts failures 30 minutes ahead, and recommends SRE runbooks.</desc>
+<style>
+.shimmer{stroke-dasharray:180 1100;animation:shimmer 8s linear infinite}
+.glow{animation:glow 7s ease-in-out infinite alternate}
+@keyframes shimmer{from{stroke-dashoffset:0}to{stroke-dashoffset:-1280}}
+@keyframes glow{from{opacity:.08}to{opacity:.22}}
+@media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
+
+<defs>
+  <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111D30" stop-opacity="1"/><stop offset="1" stop-color="#080B12" stop-opacity="1"/></linearGradient>
+  <radialGradient id="cardglow"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.85"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.75"/><stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.65"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0.75"/></linearGradient>
+  <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
+</defs>
+<g clip-path="url(#cardclip)">
+  <rect width="580" height="250" rx="18" fill="url(#cardbg)"/>
+  <circle class="glow a" cx="550" cy="18" r="150" fill="url(#cardglow)"/>
+  <path d="M30 28h26" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  <text x="68" y="33" font-size="12" font-weight="700" letter-spacing="1.7" fill="#22D3EE">AI / OPERATIONS</text>
+  <text x="30" y="88" font-size="29" font-weight="750" fill="#F8FAFC">AIOps Incident Predictor</text>
+  <text x="30" y="127" font-size="15" fill="#94A3B8">Classifies incidents, predicts failures 30 minutes ahead,</text><text x="30" y="149" font-size="15" fill="#94A3B8">and recommends SRE runbooks.</text>
+  <rect x="30" y="184" width="72" height="28" rx="14" fill="#0D1422" stroke="#22D3EE" stroke-opacity=".55"/><text x="66.0" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#F8FAFC">Python</text><rect x="111" y="184" width="80" height="28" rx="14" fill="#0D1422" stroke="#22D3EE" stroke-opacity=".55"/><text x="151.0" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#F8FAFC">FastAPI</text><rect x="200" y="184" width="72" height="28" rx="14" fill="#0D1422" stroke="#22D3EE" stroke-opacity=".55"/><text x="236.0" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#F8FAFC">Docker</text>
+  <text x="548" y="224" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1" fill="#22D3EE">VIEW REPOSITORY</text>
+</g>
+<rect x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<rect class="shimmer a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.5"/>
+
+</svg>

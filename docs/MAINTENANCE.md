@@ -2,9 +2,12 @@
 
 ## Change the stack, focus areas, or buttons
 
-1. Edit the `CONFIG` section of `scripts/build_assets.py`.
+1. Edit the `CONFIG` section or the relevant asset generator function in `scripts/build_assets.py`.
 2. Run `python3 scripts/build_assets.py`.
 3. Commit the updated files in `assets/`.
+
+The generator creates the animated and static ticker variants and the four visual
+project cards as well as the hero, focus, stack, divider, social, and footer assets.
 
 CI fails if the committed SVGs do not match what the script produces, so the script
 stays the source of truth.
@@ -14,10 +17,12 @@ stays the source of truth.
 A chip is filled when a public repository uses it. After a project demonstrates it,
 change its flag from `False` to `True`. Remove chips you no longer want to claim.
 
-## Update the Selected work table
+## Update the selected work cards
 
-Edit the table in `README.md`. Keep descriptions to one sentence and base them on
-what the repository README actually states. Link only repositories that exist.
+Edit the project card definitions in `scripts/build_assets.py` and the linked card
+markup in `README.md` together. Keep descriptions grounded in the target repository
+README, verify every repository URL, and run the asset generator after changing a
+card. Do not add project metrics or capabilities unless the repository proves them.
 
 ## Snake workflow
 
