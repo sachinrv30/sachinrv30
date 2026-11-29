@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-labelledby="t d" font-family="'SF Pro Display','Inter','Segoe UI','Helvetica Neue',Arial,sans-serif">
+<title id="t">Sachin RV geometric identity emblem</title>
+<desc id="d">A geometric hexagonal emblem with SR initials, cyan, violet and lime gradients, and a subtle orbital ring.</desc>
+<style>
+.orbit{transform-origin:90px 90px;animation:orbit 24s linear infinite}
+.core{transform-origin:90px 90px;animation:core 5s ease-in-out infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes core{0%,100%{opacity:.78;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
+
+<defs>
+  <linearGradient id="mark-gradient" x1="18" y1="18" x2="162" y2="162" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#22D3EE" stop-opacity="1"/><stop offset="0.48" stop-color="#A78BFA" stop-opacity="1"/><stop offset="1" stop-color="#A3E635" stop-opacity="1"/>
+  </linearGradient>
+  <radialGradient id="mark-glow">
+    <stop offset="0" stop-color="#22D3EE" stop-opacity="0.24"/><stop offset="0.62" stop-color="#A78BFA" stop-opacity="0.1"/><stop offset="1" stop-color="#080B12" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="mark-blur" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+</defs>
+<circle cx="90" cy="90" r="86" fill="url(#mark-glow)"/>
+<circle cx="90" cy="90" r="72" fill="none" stroke="url(#mark-gradient)" stroke-opacity=".22" stroke-dasharray="2 7"/>
+<g class="orbit a">
+  <circle cx="90" cy="90" r="61" fill="none" stroke="url(#mark-gradient)" stroke-width="1.5" stroke-opacity=".62" stroke-dasharray="34 12 8 12"/>
+  <circle cx="90" cy="29" r="5" fill="#22D3EE"/>
+  <circle cx="151" cy="90" r="4.5" fill="#A78BFA"/>
+  <circle cx="90" cy="151" r="4.5" fill="#A3E635"/>
+</g>
+<path d="M90 28L144 59V121L90 152L36 121V59Z" fill="none" stroke="url(#mark-gradient)" stroke-width="1.8" stroke-opacity=".72"/>
+<path d="M90 28L90 152M36 59L144 121M144 59L36 121M36 90H144" stroke="url(#mark-gradient)" stroke-opacity=".28" stroke-width="1"/>
+<circle class="core a" cx="90" cy="90" r="25" fill="#22D3EE" opacity=".18" filter="url(#mark-blur)"/>
+<circle cx="90" cy="90" r="21" fill="#0D1422" stroke="url(#mark-gradient)" stroke-width="1.6"/>
+<text x="90" y="97" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-1" fill="#F8FAFC">SR</text>
+<circle cx="144" cy="59" r="5" fill="#A3E635"/>
+
+</svg>

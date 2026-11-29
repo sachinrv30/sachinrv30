@@ -10,8 +10,8 @@
 
 <defs>
   <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111D30" stop-opacity="1"/><stop offset="1" stop-color="#080B12" stop-opacity="1"/></linearGradient>
-  <radialGradient id="cardglow"><stop offset="0" stop-color="#A78BFA" stop-opacity="0.24"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>
-  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A78BFA" stop-opacity="0.8"/><stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.7"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.65"/></linearGradient>
+  <radialGradient id="cardglow"><stop offset="0" stop-color="#F472B6" stop-opacity="0.24"/><stop offset="1" stop-color="#F472B6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F472B6" stop-opacity="0.82"/><stop offset="0.38" stop-color="#F472B6" stop-opacity="0.74"/><stop offset="0.68" stop-color="#A78BFA" stop-opacity="0.76"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.68"/></linearGradient>
   <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
 </defs>
 <g clip-path="url(#cardclip)">
@@ -19,22 +19,22 @@
   <circle cx="510" cy="118" r="150" fill="url(#cardglow)"/>
   
     <g opacity=".92">
-      <circle class="pulse a" cx="492" cy="116" r="72" fill="none" stroke="#A78BFA" stroke-opacity=".16" stroke-width="1"/>
-      <circle cx="492" cy="116" r="53" fill="none" stroke="#A78BFA" stroke-opacity=".38" stroke-dasharray="2 7"/>
-      <circle cx="492" cy="116" r="31" fill="#A78BFA" fill-opacity=".07" stroke="#A78BFA" stroke-opacity=".48"/>
-      <path d="M430 116H554 M492 54V178 M448 72L536 160 M536 72L448 160" stroke="#A78BFA" stroke-opacity=".24" stroke-width="1"/>
-      <path d="M444 102L474 116L444 130 M540 102L510 116L540 130" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-opacity=".7"/>
-      <circle cx="492" cy="116" r="6" fill="#A78BFA"/>
+      <circle class="pulse a" cx="492" cy="116" r="72" fill="none" stroke="#F472B6" stroke-opacity=".16" stroke-width="1"/>
+      <circle cx="492" cy="116" r="53" fill="none" stroke="#F472B6" stroke-opacity=".38" stroke-dasharray="2 7"/>
+      <circle cx="492" cy="116" r="31" fill="#F472B6" fill-opacity=".07" stroke="#F472B6" stroke-opacity=".48"/>
+      <path d="M430 116H554 M492 54V178 M448 72L536 160 M536 72L448 160" stroke="#F472B6" stroke-opacity=".24" stroke-width="1"/>
+      <path d="M444 102L474 116L444 130 M540 102L510 116L540 130" fill="none" stroke="#F472B6" stroke-width="1.5" stroke-opacity=".7"/>
+      <circle cx="492" cy="116" r="6" fill="#F472B6"/>
       <circle cx="448" cy="72" r="3" fill="#A78BFA"/><circle cx="536" cy="72" r="3" fill="#60A5FA"/>
       <circle cx="448" cy="160" r="3" fill="#60A5FA"/><circle cx="536" cy="160" r="3" fill="#A78BFA"/>
     </g>
     
-  <path d="M30 28h26" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
-  <text x="68" y="33" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#A78BFA">AI / KNOWLEDGE SYSTEMS</text>
+  <path d="M30 28h26" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+  <text x="68" y="33" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#F472B6">AI / KNOWLEDGE SYSTEMS</text>
   <text x="30" y="88" font-size="25" font-weight="750" fill="#F8FAFC">Aether Second Brain</text>
   <text x="30" y="128" font-size="14" fill="#94A3B8">An autonomous AI second brain backed by a</text><text x="30" y="149" font-size="14" fill="#94A3B8">relational knowledge graph and dashboard.</text>
-  <rect x="30" y="185" width="66" height="27" rx="13.5" fill="#0D1422" stroke="#A78BFA" stroke-opacity=".58"/><circle cx="42" cy="198.5" r="2.5" fill="#A78BFA"/><text x="52" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">SQLite</text><rect x="104" y="185" width="62" height="27" rx="13.5" fill="#0D1422" stroke="#A78BFA" stroke-opacity=".58"/><circle cx="116" cy="198.5" r="2.5" fill="#A78BFA"/><text x="126" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">HTML</text>
-  <text x="548" y="226" text-anchor="end" font-size="10.5" font-weight="700" letter-spacing=".8" fill="#A78BFA">OPEN REPOSITORY</text>
+  <rect x="30" y="185" width="66" height="27" rx="13.5" fill="#0D1422" stroke="#F472B6" stroke-opacity=".58"/><circle cx="42" cy="198.5" r="2.5" fill="#F472B6"/><text x="52" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">SQLite</text><rect x="104" y="185" width="62" height="27" rx="13.5" fill="#0D1422" stroke="#F472B6" stroke-opacity=".58"/><circle cx="116" cy="198.5" r="2.5" fill="#F472B6"/><text x="126" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">HTML</text>
+  <text x="548" y="226" text-anchor="end" font-size="10.5" font-weight="700" letter-spacing=".8" fill="#F472B6">OPEN REPOSITORY</text>
 </g>
 <rect x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="#1E293B" stroke-width="1.2"/>
 <rect class="edge a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.4"/>

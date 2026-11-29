@@ -29,6 +29,9 @@ NAVY = "#0D1422"
 CYAN = "#22D3EE"
 ICE = "#60A5FA"
 VIOLET = "#A78BFA"
+MAGENTA = "#F472B6"
+CORAL = "#FB923C"
+LIME = "#A3E635"
 WHITE = "#F8FAFC"
 MUTED = "#94A3B8"
 LINE = "#1E293B"  # hairline borders on navy
@@ -279,10 +282,10 @@ def flow(items, inner_w):
     return placed, rows
 
 
-def chip(x: float, y: float, w: float, label: str, solid: bool) -> str:
+def chip(x: float, y: float, w: float, label: str, solid: bool, accent: str) -> str:
     if solid:
-        box = (f'<rect x="{x}" y="{y}" width="{w}" height="{CHIP_H}" rx="8" fill="{CYAN}" fill-opacity=".10" '
-               f'stroke="{CYAN}" stroke-opacity=".6"/>')
+        box = (f'<rect x="{x}" y="{y}" width="{w}" height="{CHIP_H}" rx="8" fill="{accent}" fill-opacity=".13" '
+               f'stroke="{accent}" stroke-opacity=".72"/>')
         fill = WHITE
     else:
         box = (f'<rect x="{x}" y="{y}" width="{w}" height="{CHIP_H}" rx="8" fill="none" '
@@ -296,7 +299,7 @@ def stack() -> str:
     W, PAD, GAP, COLS = 560, 20, 16, 2
     card_w = (W - 2 * PAD - (COLS - 1) * GAP) / COLS
     inner = card_w - 36
-    accents = [CYAN, ICE, VIOLET, CYAN, VIOLET, ICE]
+    accents = [CYAN, ICE, VIOLET, MAGENTA, CORAL, LIME]
     laid = [flow(items, inner) for _, items in STACK]
     parts = [
         f'<defs>'
@@ -323,7 +326,7 @@ def stack() -> str:
                 f'<text x="{x0+44}" y="{y+37}" font-size="17" font-weight="650" fill="{WHITE}">{escape(name)}</text>'
             )
             chips = "".join(
-                chip(round(x0 + 18 + px, 1), y + 62 + py, w, lab, solid)
+                chip(round(x0 + 18 + px, 1), y + 62 + py, w, lab, solid, accent)
                 for px, py, w, lab, solid in placed
             )
             parts.append(chips)
@@ -349,8 +352,8 @@ def stack() -> str:
 # --------------------------------------------------------------------------
 # ENGINEERING FOCUS
 # --------------------------------------------------------------------------
-def glyph(kind: str, ox: float, oy: float) -> str:
-    st = f'stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+def glyph(kind: str, ox: float, oy: float, accent: str = CYAN, secondary: str = VIOLET) -> str:
+    st = f'stroke="{accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
     s = f'fill="none" {st}'
     g = {
         "spark": f'<path d="M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" {s}/>',
@@ -363,7 +366,7 @@ def glyph(kind: str, ox: float, oy: float) -> str:
                    f'<circle cx="9" cy="9.5" r="1.2" fill="{CYAN}"/><circle cx="9" cy="22.5" r="1.2" fill="{CYAN}"/>'),
         "loop": f'<path d="M26 16a10 10 0 1 1-4-8M22 3v5h5" {s}/>',
         "atom": (f'<circle cx="12" cy="16" r="9" {s}/>'
-                 f'<circle cx="20" cy="16" r="9" fill="none" stroke="{VIOLET}" stroke-width="1.8"/>'),
+                 f'<circle cx="20" cy="16" r="9" fill="none" stroke="{secondary}" stroke-width="1.8"/>'),
     }[kind]
     return f'<g transform="translate({ox} {oy})" aria-hidden="true">{g}</g>'
 
@@ -374,7 +377,10 @@ def focus() -> str:
     rows = math.ceil(len(FOCUS) / COLS)
     H = PAD * 2 + rows * TH + (rows - 1) * GAP
     parts = [f'<rect width="{W}" height="{H}" rx="16" fill="{OBSIDIAN}"/>']
+    focus_accents = [CYAN, ICE, VIOLET, MAGENTA, CORAL, LIME]
     for i, (kind, title, desc) in enumerate(FOCUS):
+        accent = focus_accents[i]
+        secondary = [ICE, VIOLET, MAGENTA, CORAL, LIME, CYAN][i]
         x = PAD + (i % COLS) * (tw + GAP)
         y = PAD + (i // COLS) * (TH + GAP)
         lines = textwrap.wrap(desc, 27)
@@ -383,8 +389,9 @@ def focus() -> str:
             f'<text x="{x + 20}" y="{y + 106 + n * 22}" font-size="15" fill="{MUTED}">{escape(ln)}</text>'
             for n, ln in enumerate(lines))
         parts.append(
-            f'<rect x="{x}" y="{y}" width="{tw}" height="{TH}" rx="14" fill="{NAVY}" stroke="{LINE}"/>'
-            f"{glyph(kind, x + 20, y + 22)}"
+            f'<rect x="{x}" y="{y}" width="{tw}" height="{TH}" rx="14" fill="{NAVY}" stroke="{accent}" stroke-opacity=".30"/>'
+            f'<path d="M{x+15} {y+1}h{tw-30}" stroke="{accent}" stroke-opacity=".68" stroke-width="1.5"/>'
+            f"{glyph(kind, x + 20, y + 22, accent, secondary)}"
             f'<text x="{x + 20}" y="{y + 80}" font-size="17" font-weight="600" fill="{WHITE}">{escape(title)}</text>'
             f"{text}")
     return svg(W, H, "Current engineering focus",
@@ -423,7 +430,7 @@ def ticker(animated: bool = True) -> str:
     {stop(0, OBSIDIAN)}{stop(.16, NAVY)}{stop(.84, NAVY)}{stop(1, OBSIDIAN)}
   </linearGradient>
   <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-    {stop(0, CYAN, .08)}{stop(.5, VIOLET, .55)}{stop(1, CYAN, .08)}
+    {stop(0, CYAN, .08)}{stop(.30, ICE, .45)}{stop(.58, VIOLET, .55)}{stop(.82, MAGENTA, .48)}{stop(1, CYAN, .08)}
   </linearGradient>
   <clipPath id="ticker-clip"><rect width="{W}" height="{H}" rx="14"/></clipPath>
 </defs>
@@ -480,7 +487,7 @@ def project_card(category: str, title: str, description: str, stack_labels: list
 <defs>
   <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">{stop(0, "#111D30")}{stop(1, OBSIDIAN)}</linearGradient>
   <radialGradient id="cardglow">{stop(0, accent, .24)}{stop(1, accent, 0)}</radialGradient>
-  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0">{stop(0, accent, .8)}{stop(.5, VIOLET, .7)}{stop(1, ICE, .65)}</linearGradient>
+  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0">{stop(0, accent, .82)}{stop(.38, MAGENTA, .74)}{stop(.68, VIOLET, .76)}{stop(1, ICE, .68)}</linearGradient>
   <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
 </defs>
 <g clip-path="url(#cardclip)">
@@ -500,6 +507,52 @@ def project_card(category: str, title: str, description: str, stack_labels: list
     return svg(W, H, f"{title} project card", description, body, style=css if animated else "")
 
 
+
+# --------------------------------------------------------------------------
+# PROFILE IDENTITY EMBLEM (mockup-inspired geometric mark)
+# --------------------------------------------------------------------------
+IDENTITY_CSS = """
+.orbit{transform-origin:90px 90px;animation:orbit 24s linear infinite}
+.core{transform-origin:90px 90px;animation:core 5s ease-in-out infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes core{0%,100%{opacity:.78;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+""" + REDUCED
+
+
+def identity_mark(animated: bool = True) -> str:
+    a = " a" if animated else ""
+    body = f"""
+<defs>
+  <linearGradient id="mark-gradient" x1="18" y1="18" x2="162" y2="162" gradientUnits="userSpaceOnUse">
+    {stop(0, CYAN)}{stop(.48, VIOLET)}{stop(1, LIME)}
+  </linearGradient>
+  <radialGradient id="mark-glow">
+    {stop(0, CYAN, .24)}{stop(.62, VIOLET, .10)}{stop(1, OBSIDIAN, 0)}
+  </radialGradient>
+  <filter id="mark-blur" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+</defs>
+<circle cx="90" cy="90" r="86" fill="url(#mark-glow)"/>
+<circle cx="90" cy="90" r="72" fill="none" stroke="url(#mark-gradient)" stroke-opacity=".22" stroke-dasharray="2 7"/>
+<g class="orbit{a}">
+  <circle cx="90" cy="90" r="61" fill="none" stroke="url(#mark-gradient)" stroke-width="1.5" stroke-opacity=".62" stroke-dasharray="34 12 8 12"/>
+  <circle cx="90" cy="29" r="5" fill="{CYAN}"/>
+  <circle cx="151" cy="90" r="4.5" fill="{VIOLET}"/>
+  <circle cx="90" cy="151" r="4.5" fill="{LIME}"/>
+</g>
+<path d="M90 28L144 59V121L90 152L36 121V59Z" fill="none" stroke="url(#mark-gradient)" stroke-width="1.8" stroke-opacity=".72"/>
+<path d="M90 28L90 152M36 59L144 121M144 59L36 121M36 90H144" stroke="url(#mark-gradient)" stroke-opacity=".28" stroke-width="1"/>
+<circle class="core{a}" cx="90" cy="90" r="25" fill="{CYAN}" opacity=".18" filter="url(#mark-blur)"/>
+<circle cx="90" cy="90" r="21" fill="{NAVY}" stroke="url(#mark-gradient)" stroke-width="1.6"/>
+<text x="90" y="97" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-1" fill="{WHITE}">SR</text>
+<circle cx="144" cy="59" r="5" fill="{LIME}"/>
+"""
+    return svg(180, 180, "Sachin RV geometric identity emblem",
+               "A geometric hexagonal emblem with SR initials, cyan, violet and lime gradients, and a subtle orbital ring.",
+               body, style=IDENTITY_CSS if animated else "")
+
+
 # --------------------------------------------------------------------------
 # FOOTER, DIVIDER, BUTTONS
 # --------------------------------------------------------------------------
@@ -514,7 +567,7 @@ def footer(animated: bool = True) -> str:
     a = " a" if animated else ""
     body = f"""
 <defs>
-  <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="660" y2="0">{stop(0, CYAN, 0)}{stop(.3, CYAN, .7)}{stop(.7, VIOLET, .7)}{stop(1, VIOLET, 0)}</linearGradient>
+  <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="660" y2="0">{stop(0, CYAN, 0)}{stop(.25, CYAN, .72)}{stop(.48, ICE, .78)}{stop(.68, VIOLET, .78)}{stop(.84, MAGENTA, .72)}{stop(1, MAGENTA, 0)}</linearGradient>
   <linearGradient id="hl">{stop(0, WHITE, 0)}{stop(.5, WHITE, .95)}{stop(1, WHITE, 0)}</linearGradient>
   <radialGradient id="glow">{stop(0, CYAN, .14)}{stop(1, CYAN, 0)}</radialGradient>
   <clipPath id="line"><rect x="60" y="40" width="600" height="8"/></clipPath>
@@ -543,7 +596,7 @@ DIVIDER_CSS = """
 def divider() -> str:
     body = f"""
 <defs>
-  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">{stop(0, CYAN, 0)}{stop(.25, CYAN)}{stop(.75, VIOLET)}{stop(1, VIOLET, 0)}</linearGradient>
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">{stop(0, CYAN, 0)}{stop(.22, CYAN)}{stop(.46, ICE)}{stop(.68, VIOLET)}{stop(.86, MAGENTA)}{stop(1, MAGENTA, 0)}</linearGradient>
 </defs>
 <path d="M0 10H1200" stroke="url(#g)" stroke-width="1.5" stroke-opacity=".75" fill="none"/>
 <path class="run a hide-rm" d="M0 10H1200" stroke="#E0F7FF" stroke-width="2" stroke-linecap="round" fill="none"/>
@@ -563,6 +616,8 @@ def button(label: str, accent: str, w: int, title: str) -> str:
 
 # --------------------------------------------------------------------------
 def main() -> None:
+    write("identity/identity-mark.svg", identity_mark(True))
+    write("identity/identity-mark-static.svg", identity_mark(False))
     write("hero/hero.svg", hero(True))
     write("hero/hero-static.svg", hero(False))
     write("hero/hero-mobile.svg", hero(True, mobile=True))
@@ -578,15 +633,15 @@ def main() -> None:
     write("projects/aether-second-brain.svg", project_card(
         "AI / KNOWLEDGE SYSTEMS", "Aether Second Brain",
         "An autonomous AI second brain backed by a relational knowledge graph and dashboard.",
-        ["SQLite", "HTML"], VIOLET))
+        ["SQLite", "HTML"], MAGENTA))
     write("projects/inventory-management-system.svg", project_card(
         "FULL-STACK APPLICATION", "Inventory Management",
         "Inventory platform with stock valuation metrics and category-level breakdowns.",
-        ["React", "Node.js", "MongoDB"], ICE))
+        ["React", "Node.js", "MongoDB"], VIOLET))
     write("projects/mackart.svg", project_card(
         "E-COMMERCE", "MacKart",
         "An e-commerce experience for Apple and Mac products with authentication and catalog browsing.",
-        ["Flask", "HTML"], CYAN))
+        ["Flask", "HTML"], CORAL))
     write("footer/footer.svg", footer(True))
     write("dividers/gradient-divider.svg", divider())
     for fname, label, accent, w, title in BUTTONS:
