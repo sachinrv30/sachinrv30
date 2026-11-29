@@ -100,6 +100,26 @@ def write(rel: str, content: str) -> None:
     print(f"wrote assets/{rel} ({len(content.encode())/1024:.1f} KB)")
 
 
+def copy_project_cards() -> None:
+    source_dir = ROOT / "templates" / "project-cards"
+    expected = {
+        "aether-second-brain.svg",
+        "aiops-incident-predictor.svg",
+        "inventory-management-system.svg",
+        "mackart.svg",
+    }
+    sources = {p.name: p for p in source_dir.glob("*.svg")}
+
+    if set(sources) != expected:
+        raise RuntimeError(
+            f"Project card templates mismatch. Expected {sorted(expected)}, "
+            f"found {sorted(sources)}"
+        )
+
+    for name in sorted(expected):
+        write(f"projects/{name}", sources[name].read_text(encoding="utf-8"))
+
+
 def svg(w: int, h: int, title: str, desc: str, body: str, *, style: str = "",
         fixed: bool = True) -> str:
     size = f' width="{w}" height="{h}"' if fixed else ""
@@ -626,22 +646,7 @@ def main() -> None:
     write("stack/focus.svg", focus())
     write("hero/kinetic-strip.svg", ticker(True))
     write("hero/kinetic-strip-static.svg", ticker(False))
-    write("projects/aiops-incident-predictor.svg", project_card(
-        "AI / OPERATIONS", "AIOps Incident Predictor",
-        "Classifies incidents, predicts failures 30 minutes ahead, and recommends SRE runbooks.",
-        ["Python", "FastAPI", "Docker"], CYAN))
-    write("projects/aether-second-brain.svg", project_card(
-        "AI / KNOWLEDGE SYSTEMS", "Aether Second Brain",
-        "An autonomous AI second brain backed by a relational knowledge graph and dashboard.",
-        ["SQLite", "HTML"], MAGENTA))
-    write("projects/inventory-management-system.svg", project_card(
-        "FULL-STACK APPLICATION", "Inventory Management",
-        "Inventory platform with stock valuation metrics and category-level breakdowns.",
-        ["React", "Node.js", "MongoDB"], VIOLET))
-    write("projects/mackart.svg", project_card(
-        "E-COMMERCE", "MacKart",
-        "An e-commerce experience for Apple and Mac products with authentication and catalog browsing.",
-        ["Flask", "HTML"], CORAL))
+    copy_project_cards()
     write("footer/footer.svg", footer(True))
     write("dividers/gradient-divider.svg", divider())
     for fname, label, accent, w, title in BUTTONS:

@@ -128,7 +128,6 @@ you are learning.
   `prefers-reduced-motion` in `<picture>` depends on the browser, so the hero also
   honors it inside the SVG itself.
 
-
 ## Mockup integration
 
 The profile adopts the supplied mockup's charcoal, cyan, violet, and lime visual language through GitHub-compatible Markdown and SVG assets. See [MOCKUP_INTEGRATION.md](MOCKUP_INTEGRATION.md) for implementation choices and omitted placeholder elements.

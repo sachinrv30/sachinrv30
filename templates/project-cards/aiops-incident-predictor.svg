@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-labelledby="title desc" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <title id="title">AIOps Incident Predictor project card</title>
+  <desc id="desc">An AIOps platform that classifies incidents, predicts failures 30 minutes ahead, and recommends SRE runbooks. A telemetry chart and early-warning indicators illustrate the monitoring workflow.</desc>
+  <style>
+    .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite alternate}
+    .trace{stroke-dasharray:5 8;animation:trace 18s linear infinite}
+    .float{animation:float 7s ease-in-out infinite alternate}
+    @keyframes pulse{from{opacity:.45;transform:scale(.96)}to{opacity:.95;transform:scale(1.06)}}
+    @keyframes trace{to{stroke-dashoffset:-104}}
+    @keyframes float{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+    @media(prefers-reduced-motion:reduce){.pulse,.trace,.float{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102638"/><stop offset=".58" stop-color="#0B1422"/><stop offset="1" stop-color="#090D16"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67E8F9"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#22D3EE" stop-opacity=".23"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect x="1" y="1" width="578" height="298" rx="19" fill="url(#bg)" stroke="#365064" stroke-opacity=".8"/>
+  <circle cx="468" cy="137" r="142" fill="url(#glow)"/>
+  <path d="M24 62H556" stroke="#E2F7FF" stroke-opacity=".07"/>
+  <g transform="translate(28 22)">
+    <rect width="27" height="27" rx="8" fill="#22D3EE" fill-opacity=".13" stroke="#22D3EE" stroke-opacity=".65"/>
+    <path d="M7 14h4l3-6 4 12 3-6h3" fill="none" stroke="#67E8F9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="39" y="18" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#67E8F9">AI / OPERATIONS</text>
+  </g>
+  <text x="28" y="104" font-size="23" font-weight="750" fill="#F8FAFC">AIOps Incident</text>
+  <text x="28" y="132" font-size="23" font-weight="750" fill="#F8FAFC">Predictor</text>
+  <rect x="28" y="147" width="54" height="3" rx="1.5" fill="url(#cyan)"/>
+  <text x="28" y="177" font-size="12.5" fill="#B8C8D8">Classifies incidents and predicts failures</text>
+  <text x="28" y="196" font-size="12.5" fill="#B8C8D8">30 minutes ahead, with SRE runbook guidance.</text>
+  <g transform="translate(28 226)">
+    <rect width="69" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".055" stroke="#22D3EE" stroke-opacity=".48"/>
+    <text x="34.5" y="16.5" text-anchor="middle" font-size="10.5" font-weight="650" fill="#F8FAFC">Python</text>
+    <rect x="78" width="76" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".055" stroke="#22D3EE" stroke-opacity=".48"/>
+    <text x="116" y="16.5" text-anchor="middle" font-size="10.5" font-weight="650" fill="#F8FAFC">FastAPI</text>
+    <rect x="163" width="70" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".055" stroke="#22D3EE" stroke-opacity=".48"/>
+    <text x="198" y="16.5" text-anchor="middle" font-size="10.5" font-weight="650" fill="#F8FAFC">Docker</text>
+  </g>
+  <g transform="translate(326 83)">
+    <rect width="226" height="132" rx="13" fill="#071321" stroke="#22D3EE" stroke-opacity=".42"/>
+    <text x="15" y="21" font-size="8.5" font-weight="700" letter-spacing="1.25" fill="#91AFC1">TELEMETRY / LIVE SIGNAL</text>
+    <circle cx="207" cy="17" r="3" fill="#34D399" class="pulse"/>
+    <path d="M15 42H211M15 72H211M15 102H211" stroke="#DDF7FF" stroke-opacity=".08" stroke-dasharray="3 5"/>
+    <path d="M15 93L35 84 51 88 68 61 83 73 101 49 118 65 137 42 154 54 174 31 192 43 211 28" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 93L35 84 51 88 68 61 83 73 101 49 118 65 137 42 154 54 174 31 192 43 211 28V112H15Z" fill="#22D3EE" opacity=".075"/>
+    <path d="M15 93L35 84 51 88 68 61 83 73 101 49 118 65 137 42 154 54 174 31 192 43 211 28" fill="none" stroke="#67E8F9" stroke-width="1" class="trace" opacity=".7"/>
+    <circle cx="174" cy="31" r="4" fill="#67E8F9" class="pulse"/>
+    <text x="15" y="124" font-size="8" fill="#7793A7">SYSTEM TELEMETRY</text>
+  </g>
+  <g transform="translate(326 226)" class="float">
+    <rect width="105" height="43" rx="9" fill="#0B1A29" stroke="#22D3EE" stroke-opacity=".4"/>
+    <text x="12" y="16" font-size="8" letter-spacing=".7" fill="#91AFC1">EARLY WARNING</text>
+    <text x="12" y="33" font-size="15" font-weight="750" fill="#CFFAFE">30 min</text>
+    <rect x="115" width="111" height="43" rx="9" fill="#0B1A29" stroke="#22D3EE" stroke-opacity=".4"/>
+    <text x="127" y="16" font-size="8" letter-spacing=".7" fill="#91AFC1">INCIDENT STATUS</text>
+    <text x="127" y="33" font-size="13" font-weight="750" fill="#67E8F9">CLASSIFIED</text>
+  </g>
+  <text x="550" y="286" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1" fill="#67E8F9">OPEN REPOSITORY ↗</text>
+</svg>
