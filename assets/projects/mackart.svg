@@ -1,42 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-labelledby="t d" font-family="'SF Pro Display','Inter','Segoe UI','Helvetica Neue',Arial,sans-serif">
-<title id="t">MacKart project card</title>
-<desc id="d">An e-commerce experience for Apple and Mac products with authentication and catalog browsing.</desc>
-<style>
-.edge{stroke-dasharray:170 1180;animation:edge 10s linear infinite}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite alternate}
-@keyframes edge{from{stroke-dashoffset:0}to{stroke-dashoffset:-1350}}
-@keyframes pulse{from{opacity:.25;transform:scale(.96)}to{opacity:.68;transform:scale(1.04)}}
-@media (prefers-reduced-motion: reduce){.a{animation:none!important}.hide-rm{display:none}}</style>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="300" viewBox="0 0 580 300" role="img" aria-labelledby="title desc">
+<title id="title">MacKart — Apple and Mac Product Store</title>
+<desc id="desc">A dark orange-accented e-commerce storefront concept for MacKart, featuring Mac product cards, a shopping interface, and catalogue browsing. Built with Flask and HTML.</desc>
 <defs>
-  <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111D30" stop-opacity="1"/><stop offset="1" stop-color="#080B12" stop-opacity="1"/></linearGradient>
-  <radialGradient id="cardglow"><stop offset="0" stop-color="#FB923C" stop-opacity="0.24"/><stop offset="1" stop-color="#FB923C" stop-opacity="0"/></radialGradient>
-  <linearGradient id="border" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FB923C" stop-opacity="0.82"/><stop offset="0.38" stop-color="#F472B6" stop-opacity="0.74"/><stop offset="0.68" stop-color="#A78BFA" stop-opacity="0.76"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0.68"/></linearGradient>
-  <clipPath id="cardclip"><rect x="1" y="1" width="578" height="248" rx="17"/></clipPath>
-</defs>
-<g clip-path="url(#cardclip)">
-  <rect width="580" height="250" rx="18" fill="url(#cardbg)"/>
-  <circle cx="510" cy="118" r="150" fill="url(#cardglow)"/>
-  
-    <g opacity=".92">
-      <circle class="pulse a" cx="492" cy="116" r="72" fill="none" stroke="#FB923C" stroke-opacity=".16" stroke-width="1"/>
-      <circle cx="492" cy="116" r="53" fill="none" stroke="#FB923C" stroke-opacity=".38" stroke-dasharray="2 7"/>
-      <circle cx="492" cy="116" r="31" fill="#FB923C" fill-opacity=".07" stroke="#FB923C" stroke-opacity=".48"/>
-      <path d="M430 116H554 M492 54V178 M448 72L536 160 M536 72L448 160" stroke="#FB923C" stroke-opacity=".24" stroke-width="1"/>
-      <path d="M444 102L474 116L444 130 M540 102L510 116L540 130" fill="none" stroke="#FB923C" stroke-width="1.5" stroke-opacity=".7"/>
-      <circle cx="492" cy="116" r="6" fill="#FB923C"/>
-      <circle cx="448" cy="72" r="3" fill="#A78BFA"/><circle cx="536" cy="72" r="3" fill="#60A5FA"/>
-      <circle cx="448" cy="160" r="3" fill="#60A5FA"/><circle cx="536" cy="160" r="3" fill="#A78BFA"/>
-    </g>
-    
-  <path d="M30 28h26" stroke="#FB923C" stroke-width="3" stroke-linecap="round"/>
-  <text x="68" y="33" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#FB923C">E-COMMERCE</text>
-  <text x="30" y="88" font-size="25" font-weight="750" fill="#F8FAFC">MacKart</text>
-  <text x="30" y="128" font-size="14" fill="#94A3B8">An e-commerce experience for Apple and Mac</text><text x="30" y="149" font-size="14" fill="#94A3B8">products with authentication and catalog</text>
-  <rect x="30" y="185" width="62" height="27" rx="13.5" fill="#0D1422" stroke="#FB923C" stroke-opacity=".58"/><circle cx="42" cy="198.5" r="2.5" fill="#FB923C"/><text x="52" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">Flask</text><rect x="100" y="185" width="62" height="27" rx="13.5" fill="#0D1422" stroke="#FB923C" stroke-opacity=".58"/><circle cx="112" cy="198.5" r="2.5" fill="#FB923C"/><text x="122" y="202.5" font-size="11.5" font-weight="600" fill="#F8FAFC">HTML</text>
-  <text x="548" y="226" text-anchor="end" font-size="10.5" font-weight="700" letter-spacing=".8" fill="#FB923C">OPEN REPOSITORY</text>
-</g>
-<rect x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="#1E293B" stroke-width="1.2"/>
-<rect class="edge a hide-rm" x="1" y="1" width="578" height="248" rx="17" fill="none" stroke="url(#border)" stroke-width="1.4"/>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17120F"/><stop offset="1" stop-color="#2A1A12"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#F97316" stop-opacity=".23"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+ <style>
+ .eyebrow{font:600 7px Arial,sans-serif;letter-spacing:1.5px;fill:#FDBA74}
+ .title{font:700 22px Arial,sans-serif;fill:#FFF7ED}
+ .copy{font:10px Arial,sans-serif;fill:#C9B8AA}
+ .tiny{font:7px Arial,sans-serif;fill:#A89586}
+ .chip{font:600 8px Arial,sans-serif;fill:#FFEDD5}
 
+ @media (prefers-reduced-motion: reduce) {
+   animate { display: none; }
+ }
+ </style>
+</defs>
+<rect width="580" height="300" rx="16" fill="url(#bg)"/>
+<rect x="1" y="1" width="578" height="298" rx="15" fill="none" stroke="#F97316" stroke-opacity=".32"/>
+<circle cx="463" cy="145" r="160" fill="url(#glow)"/>
+<path d="M22 27h28M22 27v28M558 27h-28M558 27v28M22 273h28M22 273v-28M558 273h-28M558 273v-28" stroke="#FB923C" stroke-opacity=".45" fill="none"/>
+<!-- text panel -->
+<rect x="30" y="39" width="7" height="7" rx="2" fill="#FB923C"/>
+<text x="45" y="46" class="eyebrow">CURATED TECHNOLOGY STORE</text>
+<text x="30" y="91" class="title">MacKart</text>
+<path d="M30 108h208" stroke="#F97316" stroke-opacity=".55"/>
+<text x="30" y="137" class="copy">Explore Apple and Mac products</text>
+<text x="30" y="153" class="copy">through a clean, focused storefront.</text>
+<text x="30" y="179" class="copy">Browse the catalogue. Discover</text>
+<text x="30" y="195" class="copy">the right device for your workflow.</text>
+<g transform="translate(30 220)">
+ <rect width="58" height="22" rx="11" fill="#492719" stroke="#F97316" stroke-opacity=".65"/><text x="29" y="14" text-anchor="middle" class="chip">Flask</text>
+ <rect x="66" width="58" height="22" rx="11" fill="#492719" stroke="#F97316" stroke-opacity=".65"/><text x="95" y="14" text-anchor="middle" class="chip">HTML</text>
+</g>
+<text x="30" y="269" class="tiny">E-COMMERCE · PRODUCT CATALOGUE</text>
+<!-- storefront panel -->
+<g transform="translate(278 36)">
+ <rect width="270" height="218" rx="12" fill="#15100E" stroke="#9A5129" stroke-opacity=".65"/>
+ <path d="M0 34h270" stroke="#503021"/>
+ <circle cx="16" cy="17" r="3" fill="#FB923C"/><circle cx="27" cy="17" r="3" fill="#C76A32"/><circle cx="38" cy="17" r="3" fill="#8C4827"/>
+ <text x="54" y="20" class="tiny">MACKART / PRODUCT CATALOGUE</text>
+ <rect x="15" y="47" width="240" height="25" rx="6" fill="#241811" stroke="#6C3A22" stroke-opacity=".6"/>
+ <circle cx="28" cy="59" r="4" fill="none" stroke="#C58A62" stroke-width="1"/><path d="M31 62l3 3" stroke="#C58A62"/><text x="41" y="62" class="tiny">Search products...</text>
+ <!-- product card one -->
+ <rect x="15" y="84" width="112" height="115" rx="8" fill="#211711" stroke="#754224" stroke-opacity=".7"/>
+ <rect x="143" y="84" width="112" height="115" rx="8" fill="#211711" stroke="#754224" stroke-opacity=".7"/>
+ <!-- laptop -->
+ <g transform="translate(37 99)">
+  <rect x="5" y="0" width="52" height="34" rx="3" fill="#7C8791" stroke="#D7DCE0" stroke-width=".8"/>
+  <rect x="8" y="3" width="46" height="28" rx="1.5" fill="#26394B"/>
+  <path d="M0 37h62l-5 5H5z" fill="#AAB2B8"/>
+  <path d="M24 39h14" stroke="#66717B" stroke-width="1"/>
+  <path d="M12 25l12-10 9 6 12-9" fill="none" stroke="#FCA56A" stroke-width="1.3"/>
+ </g>
+ <!-- phone -->
+ <g transform="translate(178 96)">
+  <rect x="12" y="0" width="37" height="65" rx="7" fill="#A7A9AE" stroke="#E7E5E4" stroke-width=".8"/>
+  <rect x="15" y="4" width="31" height="57" rx="5" fill="#25364A"/>
+  <rect x="25" y="7" width="11" height="2" rx="1" fill="#0D1118"/>
+  <circle cx="30.5" cy="54" r="2" fill="#8AA0B7"/>
+  <circle cx="30" cy="31" r="9" fill="#F59E0B" opacity=".8"/>
+ </g>
+ <text x="24" y="174" font-family="Arial" font-size="8" font-weight="700" fill="#FFF7ED">MacBook</text>
+ <text x="24" y="187" class="tiny">Explore details ↗</text>
+ <text x="152" y="174" font-family="Arial" font-size="8" font-weight="700" fill="#FFF7ED">iPhone</text>
+ <text x="152" y="187" class="tiny">Explore details ↗</text>
+ <rect x="15" y="207" width="240" height="1" fill="#503021"/>
+</g>
+<text x="548" y="281" text-anchor="end" font-family="Arial" font-size="8" font-weight="700" letter-spacing="1" fill="#FDBA74">OPEN REPOSITORY ↗</text>
+<circle cx="522" cy="280" r="2" fill="#FB923C"><animate attributeName="opacity" values=".35;1;.35" dur="3.4s" repeatCount="indefinite"/></circle>
 </svg>
